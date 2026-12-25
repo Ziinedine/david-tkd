@@ -2,6 +2,8 @@
 <html lang="el">
 <head>
     <meta charset="UTF-8">
+    <!-- Τα links πρόσκλησης/επαναφοράς κωδικού έρχονται στην αρχική: στείλ' τα στη σωστή σελίδα -->
+    <script>if (/^#(invite|recovery)_token=/.test(location.hash)) location.replace('/admin/kodikos.html' + location.hash);</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Αθλητικός Σύλλογος Ταεκβοντό ΔΑΥΙΔ</title>
     <meta name="description" content="Ο Α.Σ. Ταεκβοντό ΔΑΥΙΔ στο Ρέθυμνο προσφέρει υψηλού επιπέδου εκπαίδευση Taekwondo για παιδιά και ενήλικες. Σχολή πολεμικών τεχνών με έμφαση στην αυτοάμυνα, τον σεβασμό και την εξέλιξη.">
@@ -26,6 +28,7 @@
         <div class="navbar">
             <a href="#" class="logo"><img src="images/logo.png" alt="Α.Σ. ΔΑΥΙΔ Logo"> Α.Σ. <span>ΔΑΥΙΔ</span></a>
             <ul class="nav-links" id="navLinks">
+                <!-- NEA:MENU -->
                 <li><a href="#about">Ιστορία & Φιλοσοφία</a></li>
                 <li><a href="#taekwondo">Το Άθλημα</a></li>
                 <li><a href="#benefits">Οφέλη</a></li>
@@ -210,6 +213,8 @@
     </section>
 
     
+    <!-- NEA:SECTION -->
+
     <section id="about" class="section">
         <div class="container">
             <div class="grid-2 text-block">
@@ -545,7 +550,7 @@
                         <div>
                             <strong>Διεύθυνση</strong>
                             <p><a href="https://maps.app.goo.gl/RstVm86zPP8RtThBA" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: underline;">Νέας Φώκαιας 6, Ρέθυμνο 741 33</a></p>
-                            <p style="margin-top: 6px;"><a href="https://share.google/D5z7nJBMtoK26gQqK" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: underline;">Εμμανουήλ Παχλά 60, Περιβόλια</a></p>
+                            <p style="margin-top: 6px;"><a href="https://www.google.com/maps/place/%CE%9B%CE%B5%CF%89%CF%86.+%CE%95%CE%BC%CE%BC%CE%B1%CE%BD%CE%BF%CF%85%CE%AE%CE%BB+%CE%A0%CE%B1%CF%87%CE%BB%CE%AC+60,+%CE%A1%CE%AD%CE%B8%CF%85%CE%BC%CE%BD%CE%BF+741+33/@35.3662698,24.4983179,17z/data=!3m1!4b1!4m6!3m5!1s0x149b753fd3696bc7:0x98126439daa9d2a8!8m2!3d35.3662655!4d24.5008928!16s%2Fg%2F11c28f1n3w" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: underline;">Εμμανουήλ Παχλά 60, Περιβόλια</a></p>
                         </div>
                     </div>
                     <div class="contact-item">
@@ -643,11 +648,11 @@
                     <h4>Επικοινωνία</h4>
                     <ul>
                         <li><a href="https://maps.app.goo.gl/RstVm86zPP8RtThBA" target="_blank" rel="noopener">📍 Νέας Φώκαιας 6, Ρέθυμνο 741 33</a></li>
-                        <li><a href="https://share.google/D5z7nJBMtoK26gQqK" target="_blank" rel="noopener">📍 Εμμανουήλ Παχλά 60, Περιβόλια</a></li>
+                        <li><a href="https://www.google.com/maps/place/%CE%9B%CE%B5%CF%89%CF%86.+%CE%95%CE%BC%CE%BC%CE%B1%CE%BD%CE%BF%CF%85%CE%AE%CE%BB+%CE%A0%CE%B1%CF%87%CE%BB%CE%AC+60,+%CE%A1%CE%AD%CE%B8%CF%85%CE%BC%CE%BD%CE%BF+741+33/@35.3662698,24.4983179,17z/data=!3m1!4b1!4m6!3m5!1s0x149b753fd3696bc7:0x98126439daa9d2a8!8m2!3d35.3662655!4d24.5008928!16s%2Fg%2F11c28f1n3w" target="_blank" rel="noopener">📍 Εμμανουήλ Παχλά 60, Περιβόλια</a></li>
                         <li>📞 698 846 7284 / 698 685 3799</li>
                         <li><a href="https://www.facebook.com/p/%CE%91%CE%A3-%CE%94%CE%B1%CF%85%CE%B9%CE%B4-100089704203961/" target="_blank" rel="noopener">📘 Facebook</a></li>
                         <li><a href="https://www.instagram.com/a.sdavid_rethymno/" target="_blank" rel="noopener">📸 Instagram</a></li>
-                        <li><a href="https://www.tiktok.com/@taekwondo05445(https://www.tiktok.com/@taekwondo05445)" target="_blank" rel="noopener">🎵 TikTok</a></li>
+                        <li><a href="https://www.tiktok.com/@taekwondo05445" target="_blank" rel="noopener">🎵 TikTok</a></li>
                     </ul>
                 </div>
             </div>

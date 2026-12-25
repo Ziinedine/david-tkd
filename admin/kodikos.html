@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <meta name="referrer" content="no-referrer">
+    <title>Κωδικός | Α.Σ. ΔΑΥΙΔ</title>
+    <link rel="icon" href="/images/tetragono.logo.sosto.png" type="image/png">
+    <style>
+        [hidden] { display: none !important; }
+        body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0d0d0d; font: 17px/1.5 system-ui, sans-serif; color: #333; }
+        main { box-sizing: border-box; width: min(400px, 92vw); background: #fff; border-radius: 16px; padding: 32px; }
+        h1 { margin: 0 0 8px; font-size: 24px; color: #1565C0; }
+        p { margin: 0 0 16px; }
+        label { display: block; margin-bottom: 16px; font-weight: 600; }
+        input { box-sizing: border-box; width: 100%; margin-top: 6px; padding: 12px; font: inherit; border: 1px solid #999; border-radius: 8px; }
+        button { width: 100%; padding: 14px; font: inherit; font-weight: 700; border: 0; border-radius: 8px; background: #FFD600; color: #0d0d0d; cursor: pointer; }
+        button:disabled { opacity: .6; }
+        #status { margin: 16px 0 0; }
+        a { color: #1565C0; }
+    </style>
+</head>
+<body>
+    <main>
+        <h1 id="title"></h1>
+        <p id="intro"></p>
+        <form id="form">
+            <label id="emailRow">Email<input type="email" id="email" autocomplete="username"></label>
+            <label id="passRow">Νέος κωδικός<input type="password" id="pass" minlength="10" autocomplete="new-password"></label>
+            <button id="btn"></button>
+        </form>
+        <p id="status" role="status"></p>
+    </main>
+    <script>
+        const API = '/.netlify/identity';
+        const $ = id => document.getElementById(id);
+        const params = new URLSearchParams(location.hash.slice(1));
+        const invite = params.get('invite_token');
+        const recovery = params.get('recovery_token');
+        const setting = invite || recovery;
+        let session; // το link επαναφοράς ισχύει μία φορά, οπότε κρατάμε τη σύνδεση για δεύτερη προσπάθεια
+
+        $('title').textContent = invite ? 'Καλώς ήρθατε!' : setting ? 'Νέος κωδικός' : 'Ξέχασα τον κωδικό';
+        $('intro').textContent = setting ? 'Διαλέξτε έναν κωδικό με τουλάχιστον 10 χαρακτήρες.' : 'Γράψτε το email σας και θα σας στείλουμε link για νέο κωδικό.';
+        $('btn').textContent = setting ? 'Αποθήκευση' : 'Αποστολή';
+        $('emailRow').hidden = !!setting;
+        $('passRow').hidden = !setting;
+        $(setting ? 'pass' : 'email').required = true;
+
+        async function call(path, method, data, token) {
+            const res = await fetch(API + path, {
+                method, body: JSON.stringify(data),
+                headers: { 'Content-Type': 'application/json', ...(token && { Authorization: 'Bearer ' + token }) },
+            });
+            if (!res.ok) throw new Error(res.status);
+            return res.json().catch(() => ({}));
+        }
+
+        $('form').addEventListener('submit', async e => {
+            e.preventDefault();
+            $('btn').disabled = true;
+            $('status').textContent = 'Μισό λεπτό…';
+            try {
+                if (invite) {
+                    await call('/verify', 'POST', { type: 'signup', token: invite, password: $('pass').value });
+                } else if (recovery) {
+                    session ??= (await call('/verify', 'POST', { type: 'recovery', token: recovery })).access_token;
+                    await call('/user', 'PUT', { password: $('pass').value }, session);
+                } else {
+                    // Ίδιο μήνυμα είτε υπάρχει το email είτε όχι
+                    await call('/recover', 'POST', { email: $('email').value.trim() }).catch(err => { if (err.message !== '404') throw err; });
+                }
+                $('form').hidden = true;
+                $('status').innerHTML = setting
+                    ? 'Ο κωδικός αποθηκεύτηκε. <a href="/admin/">Σύνδεση</a>'
+                    : 'Αν το email έχει λογαριασμό, το link έρχεται σε λίγα λεπτά. Κοιτάξτε και στα ανεπιθύμητα.';
+            } catch {
+                $('btn').disabled = false;
+                $('status').innerHTML = setting
+                    ? 'Δεν έγινε. Ίσως το link έληξε ή έχει ήδη χρησιμοποιηθεί. ' + (invite ? 'Ζητήστε νέα πρόσκληση.' : '<a href="/admin/kodikos.html">Ζητήστε νέο link</a>')
+                    : 'Κάτι πήγε στραβά. Δοκιμάστε ξανά σε λίγο.';
+            }
+        });
+        // Από το «νέο link» στην ίδια σελίδα
+        addEventListener('hashchange', () => location.reload());
+    </script>
+</body>
+</html>

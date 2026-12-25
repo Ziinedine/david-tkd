@@ -1,0 +1,37 @@
+backend:
+  name: git-gateway
+  gateway_url: /api/cms/github   # netlify/functions/cms.mjs
+  branch: main
+  commit_messages:
+    create: 'Νέο: {{slug}}'
+    update: 'Αλλαγή νέου: {{slug}}'
+    delete: 'Διαγραφή νέου: {{slug}}'
+    uploadMedia: 'Φωτογραφία: {{path}}'
+    deleteMedia: 'Διαγραφή φωτογραφίας: {{path}}'
+
+locale: gr
+site_url: https://david-tkd.gr
+logo_url: /images/logo.png
+show_preview_links: false
+media_folder: images/nea
+public_folder: /images/nea
+
+collections:
+  - name: nea
+    label: Νέα
+    label_singular: Νέο
+    description: Μετά τη δημοσίευση, το νέο εμφανίζεται στο site σε 1-2 λεπτά.
+    folder: content/nea
+    create: true
+    extension: json
+    format: json
+    slug: '{{fields.date}}'
+    summary: '{{date}} | {{title}}'
+    sortable_fields: [date, title]
+    editor: { preview: false }
+    fields:
+      - { name: title, label: Τίτλος, widget: string }
+      - { name: date, label: Ημερομηνία, widget: datetime, format: YYYY-MM-DD, date_format: DD/MM/YYYY, time_format: false, default: '{{now}}' }
+      - { name: body, label: Κείμενο, widget: text, hint: 'Αφήστε μια κενή γραμμή για νέα παράγραφο.' }
+      - { name: image, label: Κεντρική φωτογραφία, widget: image, required: false, choose_url: false, hint: 'Βεβαιωθείτε ότι υπάρχει άδεια των γονέων για παιδιά που φαίνονται.' }
+      - { name: photos, label: Περισσότερες φωτογραφίες, label_singular: φωτογραφία, widget: list, required: false, field: { name: photo, label: Φωτογραφία, widget: image, choose_url: false } }

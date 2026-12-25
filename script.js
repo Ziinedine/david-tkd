@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let isPaused = false;
 
     function goToSlide(index) {
+        if (!slides.length) return; // σελίδες χωρίς slider, π.χ. /nea/
         slides.forEach(s => s.classList.remove('prev'));
         
         slides[currentSlide].classList.add('prev');
@@ -135,7 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.key === 'ArrowRight') nextSlide();
     });
 
-    startAutoplay();
+    if (slides.length) startAutoplay();
 
     const header = document.getElementById('main-header');
     
