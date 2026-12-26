@@ -33,7 +33,7 @@ collections:
       - { name: title, label: Τίτλος, widget: string }
       - { name: date, label: Ημερομηνία, widget: datetime, format: YYYY-MM-DD, date_format: DD/MM/YYYY, time_format: false, default: '{{now}}' }
       - { name: body, label: Κείμενο, widget: text, hint: 'Αφήστε μια κενή γραμμή για νέα παράγραφο.' }
-      - { name: image, label: Κεντρική φωτογραφία, widget: image, required: false, choose_url: false, hint: 'Βεβαιωθείτε ότι υπάρχει άδεια των γονέων για παιδιά που φαίνονται.' }
+      - { name: image, label: Κεντρική φωτογραφία, widget: image, required: false, choose_url: false }
       - { name: photos, label: Περισσότερες φωτογραφίες, label_singular: φωτογραφία, widget: list, required: false, field: { name: photo, label: Φωτογραφία, widget: image, choose_url: false } }
 
   - name: arxiki
@@ -59,6 +59,17 @@ collections:
               - { name: image, label: Φωτογραφία, widget: image, choose_url: false }
               - { name: title, label: Τίτλος (λευκά γράμματα), widget: string, required: false }
               - { name: accent, label: Τίτλος (κίτρινα γράμματα), widget: string, required: false }
-              # Δεν φαίνονται στη φόρμα. Κρατάνε το κουμπί κάθε φωτογραφίας και βάζουν ένα στις καινούριες.
-              - { name: button, widget: hidden, default: Γνωρίστε τα Τμήματά μας }
-              - { name: link, widget: hidden, default: classes }
+              - name: link
+                label: Πού πάει το κουμπί
+                widget: select
+                default: classes
+                options:
+                  - { label: Ιστορία και Φιλοσοφία, value: about }
+                  - { label: Το Άθλημα, value: taekwondo }
+                  - { label: Οφέλη, value: benefits }
+                  - { label: Η Ομάδα, value: team }
+                  - { label: Τμήματα, value: classes }
+                  - { label: Κανονισμός, value: rules }
+                  - { label: Επικοινωνία, value: contact }
+              # Δεν φαίνεται στη φόρμα: κρατάει το κείμενο που είχε ήδη το κουμπί (δες BUTTONS στο build.mjs)
+              - { name: button, widget: hidden, required: false }

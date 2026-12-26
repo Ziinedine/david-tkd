@@ -55,7 +55,22 @@ const card = n => `
                 </a>`;
 
 // ---- Φωτογραφίες αρχικής (content/slider.json) ----
-const LINKS = ['about', 'taekwondo', 'benefits', 'team', 'classes', 'rules', 'contact'];
+// Κείμενα κουμπιών ανά ενότητα. Αν αλλάξει το «Πού πάει το κουμπί» και το παλιό κείμενο
+// δεν ταιριάζει με τη νέα ενότητα, μπαίνει το πρώτο της λίστας.
+const BUTTONS = {
+    about: ['Η Ιστορία μας', 'Η Φιλοσοφία μας', 'Μάθετε Περισσότερα'],
+    taekwondo: ['Γνωρίστε το Άθλημα'],
+    benefits: ['Τα Οφέλη'],
+    team: ['Γνωρίστε την Ομάδα', 'Γνωρίστε μας'],
+    classes: ['Γνωρίστε τα Τμήματά μας', 'Δοκιμαστική Προπόνηση', 'Τα Τμήματά μας', 'Ξεκινήστε Μαζί Μας'],
+    rules: ['Δείτε τον Κανονισμό'],
+    contact: ['Επικοινωνήστε μαζί μας', 'Ελάτε στην Οικογένειά μας', 'Ελάτε στην Παρέα μας'],
+};
+const buttonHtml = s => {
+    const link = Object.hasOwn(BUTTONS, s.link) ? s.link : 'classes';
+    const text = BUTTONS[link].includes(s.button) ? s.button : BUTTONS[link][0];
+    return `<a href="#${link}" class="btn btn-primary">${text}</a>`;
+};
 const slides = (JSON.parse(fs.readFileSync('content/slider.json', 'utf8')).slides ?? []).filter(s => {
     const ok = safeImage(s?.image) && (!s.image.startsWith('/') || fs.existsSync('.' + s.image));
     if (!ok) console.warn(`ΠΡΟΣΟΧΗ: παραλείφθηκε φωτογραφία της αρχικής που δεν υπάρχει: ${s?.image}`);
@@ -68,7 +83,7 @@ const slidesHtml = slides.map((s, i) => `<div class="slide${i ? '' : ' active'}"
                 <div class="slide-content">
                     <span class="slide-badge">🥋 Α.Σ. Ταεκβοντό ΔΑΥΙΔ</span>
                     ${s.title || s.accent ? `<h1>${esc(s.title)} <span class="text-accent">${esc(s.accent)}</span></h1>` : ''}
-                    ${s.button ? `<a href="#${LINKS.includes(s.link) ? s.link : 'classes'}" class="btn btn-primary">${esc(s.button)}</a>` : ''}
+                    ${buttonHtml(s)}
                 </div>
             </div>`).join('\n            ');
 const dotsHtml = slides.map((_, i) => `<button class="dot${i ? '' : ' active'}" data-slide="${i}" aria-label="Φωτογραφία ${i + 1}"></button>`).join('');
