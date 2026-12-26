@@ -67,4 +67,4 @@ export default async req => {
     });
 };
 
-export const config = { path: `${PREFIX}/*` };
+export const config = { path: "/api/cms/github/*" };
