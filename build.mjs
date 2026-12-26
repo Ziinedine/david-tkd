@@ -54,13 +54,32 @@ const card = n => `
                     </div>
                 </a>`;
 
+// ---- Φωτογραφίες αρχικής (content/slider.json) ----
+const LINKS = ['about', 'taekwondo', 'benefits', 'team', 'classes', 'rules', 'contact'];
+const slides = (JSON.parse(fs.readFileSync('content/slider.json', 'utf8')).slides ?? []).filter(s => {
+    const ok = safeImage(s?.image) && (!s.image.startsWith('/') || fs.existsSync('.' + s.image));
+    if (!ok) console.warn(`ΠΡΟΣΟΧΗ: παραλείφθηκε φωτογραφία της αρχικής που δεν υπάρχει: ${s?.image}`);
+    return ok;
+});
+if (!slides.length) throw new Error('Δεν υπάρχει καμία φωτογραφία για την αρχική. Το site μένει όπως ήταν.');
+const cssUrl = u => encodeURI(u).replace(/['()]/g, c => '%' + c.charCodeAt(0).toString(16));
+const slidesHtml = slides.map((s, i) => `<div class="slide${i ? '' : ' active'}" style="background-image: url('${cssUrl(s.image)}');">
+                <div class="slide-overlay"></div>
+                <div class="slide-content">
+                    <span class="slide-badge">🥋 Α.Σ. Ταεκβοντό ΔΑΥΙΔ</span>
+                    ${s.title || s.accent ? `<h1>${esc(s.title)} <span class="text-accent">${esc(s.accent)}</span></h1>` : ''}
+                    ${s.button ? `<a href="#${LINKS.includes(s.link) ? s.link : 'classes'}" class="btn btn-primary">${esc(s.button)}</a>` : ''}
+                </div>
+            </div>`).join('\n            ');
+const dotsHtml = slides.map((_, i) => `<button class="dot${i ? '' : ' active'}" data-slide="${i}" aria-label="Φωτογραφία ${i + 1}"></button>`).join('');
+
 // ---- Αρχική ----
 const source = fs.readFileSync('index.html', 'utf8');
-for (const m of ['<!-- NEA:MENU -->', '<!-- NEA:SECTION -->']) {
+for (const m of ['<!-- NEA:MENU -->', '<!-- NEA:SECTION -->', '<!-- SLIDER:SLIDES -->', '<!-- SLIDER:DOTS -->']) {
     if (!source.includes(m)) throw new Error(`Λείπει το ${m} από το index.html`);
 }
 const fill = (html, menu, section) => html.replace('<!-- NEA:MENU -->', () => menu).replace('<!-- NEA:SECTION -->', () => section);
-fs.writeFileSync(`${OUT}/index.html`, fill(source,
+fs.writeFileSync(`${OUT}/index.html`, fill(source.replace('<!-- SLIDER:SLIDES -->', () => slidesHtml).replace('<!-- SLIDER:DOTS -->', () => dotsHtml),
     news.length ? '<li><a href="#nea">Νέα</a></li>' : '',
     news.length ? `<section id="nea" class="section section-news">
         <div class="container">
@@ -137,4 +156,4 @@ if (news.length && fs.existsSync('sitemap.xml')) {
     const urls = ['/nea/', ...news.map(n => `/nea/${n.slug}/`)].map(u => `  <url>\n    <loc>${esc(abs(u))}</loc>\n  </url>\n`).join('');
     fs.writeFileSync(`${OUT}/sitemap.xml`, fs.readFileSync('sitemap.xml', 'utf8').replace('</urlset>', () => urls + '</urlset>'));
 }
-console.log(`Έτοιμο: ${news.length} νέα`);
+console.log(`Έτοιμο: ${news.length} νέα, ${slides.length} φωτογραφίες στην αρχική`);

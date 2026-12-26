@@ -1545,3 +1545,6 @@ footer {
     .news-page main { padding-top: 120px; }
     .news-article h1 { font-size: 1.8rem; }
 }
+
+/* Οι τελείες του slider χωράνε σε κινητό όσες φωτογραφίες κι αν μπουν */
+.slider-dots { flex-wrap: wrap; justify-content: center; width: 90%; }

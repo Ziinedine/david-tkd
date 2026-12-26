@@ -1,9 +1,9 @@
 // Ενδιάμεσος ανάμεσα στο /admin και το GitHub.
 // Το GitHub token μένει εδώ (μεταβλητή στο Netlify) και δεν φτάνει ποτέ στον browser.
-// Επιτρέπει μόνο σε προσκεκλημένους χρήστες, και μόνο αλλαγές σε νέα και φωτογραφίες νέων.
+// Επιτρέπει μόνο σε προσκεκλημένους χρήστες, και μόνο αλλαγές στα νέα, στις φωτογραφίες της αρχικής και στις εικόνες τους.
 const PREFIX = '/api/cms/github';
 const BRANCH = 'main';
-const EDITABLE = /^(content\/nea\/[\w.-]+\.json|images\/nea\/[\w.-]+\.(jpe?g|png|webp|gif))$/i;
+const EDITABLE = /^(content\/nea\/[\w.-]+\.json|content\/slider\.json|images\/(nea|slider)\/[\w.-]+\.(jpe?g|png|webp|gif))$/i;
 
 const fail = (status, message) => Response.json({ message }, { status });
 
@@ -36,7 +36,7 @@ export default async req => {
         } else if (req.method === 'POST' && route === '/git/trees') {
             const ok = typeof data.base_tree === 'string' && Array.isArray(data.tree)
                 && data.tree.every(f => EDITABLE.test(f.path) && f.type === 'blob' && f.mode === '100644');
-            if (!ok) return fail(403, 'Επιτρέπονται μόνο αλλαγές στα νέα.');
+            if (!ok) return fail(403, 'Επιτρέπονται μόνο αλλαγές στα νέα και στις φωτογραφίες της αρχικής.');
             body = data;
         } else if (req.method === 'POST' && route === '/git/commits') {
             // Χωρίς author: το commit γράφεται στον κάτοχο του token

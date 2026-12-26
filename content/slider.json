@@ -1,0 +1,109 @@
+{
+  "slides": [
+    {
+      "image": "/images/slider/photo1.jpg",
+      "title": "ΧΤΙΖΟΥΜΕ ΠΡΩΤΑΘΛΗΤΕΣ.",
+      "accent": "ΔΙΑΜΟΡΦΩΝΟΥΜΕ ΧΑΡΑΚΤΗΡΕΣ",
+      "button": "Γνωρίστε τα Τμήματά μας",
+      "link": "classes"
+    },
+    {
+      "image": "/images/slider/photo2.jpg",
+      "title": "Η Δύναμη ξεκινά από",
+      "accent": "Μέσα",
+      "button": "Η Ιστορία μας",
+      "link": "about"
+    },
+    {
+      "image": "/images/slider/photo4.jpg",
+      "title": "Ξεκίνα",
+      "accent": "Σήμερα",
+      "button": "Δοκιμαστική Προπόνηση",
+      "link": "classes"
+    },
+    {
+      "image": "/images/slider/gallery1.jpg",
+      "title": "Στιγμές που",
+      "accent": "Αξίζουν",
+      "button": "Η Φιλοσοφία μας",
+      "link": "about"
+    },
+    {
+      "image": "/images/slider/gallery2.jpg",
+      "title": "Πάντα",
+      "accent": "Δίπλα σου",
+      "button": "Γνωρίστε την Ομάδα",
+      "link": "team"
+    },
+    {
+      "image": "/images/slider/gallery3.jpg",
+      "title": "Πίστη στον",
+      "accent": "Εαυτό σου",
+      "button": "Τα Τμήματά μας",
+      "link": "classes"
+    },
+    {
+      "image": "/images/slider/gallery4.jpg",
+      "title": "Συνεχής",
+      "accent": "Εξέλιξη",
+      "button": "Τα Οφέλη",
+      "link": "benefits"
+    },
+    {
+      "image": "/images/slider/gallery5.jpg",
+      "title": "Μικροί",
+      "accent": "Πρωταθλητές",
+      "button": "Ελάτε στην Οικογένειά μας",
+      "link": "contact"
+    },
+    {
+      "image": "/images/slider/gallery6.jpg",
+      "title": "Υπομονή &",
+      "accent": "Επιμονή",
+      "button": "Η Φιλοσοφία μας",
+      "link": "about"
+    },
+    {
+      "image": "/images/slider/gallery7.jpg",
+      "title": "Όλοι Μαζί μια",
+      "accent": "Ομάδα",
+      "button": "Γνωρίστε μας",
+      "link": "team"
+    },
+    {
+      "image": "/images/slider/gallery8.jpg",
+      "title": "ΧΤΙΖΟΥΜΕ ΠΡΩΤΑΘΛΗΤΕΣ.",
+      "accent": "ΔΙΑΜΟΡΦΩΝΟΥΜΕ ΧΑΡΑΚΤΗΡΕΣ",
+      "button": "Δοκιμαστική Προπόνηση",
+      "link": "classes"
+    },
+    {
+      "image": "/images/slider/gallery9.jpg",
+      "title": "Χαρά &",
+      "accent": "Παιχνίδι",
+      "button": "Ελάτε στην Παρέα μας",
+      "link": "contact"
+    },
+    {
+      "image": "/images/slider/gallery10.jpg",
+      "title": "Πραγματική",
+      "accent": "Καταξίωση",
+      "button": "Τα Οφέλη",
+      "link": "benefits"
+    },
+    {
+      "image": "/images/slider/gallery11.jpg",
+      "title": "Επιβράβευση της",
+      "accent": "Προσπάθειας",
+      "button": "Ξεκινήστε Μαζί Μας",
+      "link": "classes"
+    },
+    {
+      "image": "/images/slider/gallery12.png",
+      "title": "Ασφάλεια Πάνω",
+      "accent": "Απ' Όλα",
+      "button": "Μάθετε Περισσότερα",
+      "link": "about"
+    }
+  ]
+}
