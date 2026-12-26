@@ -39,3 +39,13 @@ document.addEventListener('change', async e => {
 setInterval(() => {
     document.getElementById('forgot').hidden = !document.querySelector('input[type=password]');
 }, 500);
+
+// Ο editor γράφει «(προαιρετικός)» δίπλα στα πεδία και δεν έχει ρύθμιση για να φύγει
+new MutationObserver(changes => {
+    for (const { addedNodes } of changes) for (const added of addedNodes) {
+        const texts = document.createTreeWalker(added, NodeFilter.SHOW_TEXT);
+        for (let t = added.nodeType === Node.TEXT_NODE ? added : texts.nextNode(); t; t = texts.nextNode()) {
+            if (t.data.includes('(προαιρετικός)')) t.data = t.data.replace(/\s*\(προαιρετικός\)/, '');
+        }
+    }
+}).observe(document.documentElement, { childList: true, subtree: true });

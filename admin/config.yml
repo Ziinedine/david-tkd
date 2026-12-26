@@ -56,19 +56,9 @@ collections:
             summary: '{{fields.title}} {{fields.accent}}'
             hint: 'Σύρετε για να αλλάξετε τη σειρά. Η πρώτη φαίνεται μόλις ανοίγει το site.'
             fields:
-              - { name: image, label: Φωτογραφία, widget: image, choose_url: false, hint: 'Καλύτερα οριζόντια. Βεβαιωθείτε ότι υπάρχει άδεια των γονέων για παιδιά που φαίνονται.' }
+              - { name: image, label: Φωτογραφία, widget: image, choose_url: false }
               - { name: title, label: Τίτλος (λευκά γράμματα), widget: string, required: false }
-              - { name: accent, label: Συνέχεια τίτλου (κίτρινα γράμματα), widget: string, required: false }
-              - { name: button, label: Κείμενο κουμπιού, widget: string, required: false, hint: 'Αν μείνει κενό, δεν εμφανίζεται κουμπί.' }
-              - name: link
-                label: Πού πάει το κουμπί
-                widget: select
-                default: classes
-                options:
-                  - { label: Ιστορία και Φιλοσοφία, value: about }
-                  - { label: Το Άθλημα, value: taekwondo }
-                  - { label: Οφέλη, value: benefits }
-                  - { label: Η Ομάδα, value: team }
-                  - { label: Τμήματα, value: classes }
-                  - { label: Κανονισμός, value: rules }
-                  - { label: Επικοινωνία, value: contact }
+              - { name: accent, label: Τίτλος (κίτρινα γράμματα), widget: string, required: false }
+              # Δεν φαίνονται στη φόρμα. Κρατάνε το κουμπί κάθε φωτογραφίας και βάζουν ένα στις καινούριες.
+              - { name: button, widget: hidden, default: Γνωρίστε τα Τμήματά μας }
+              - { name: link, widget: hidden, default: classes }
